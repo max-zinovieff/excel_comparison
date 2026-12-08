@@ -432,9 +432,10 @@ def write_folder_report(output, report):
     print(f'Было  {report["before_folder"]}', file=output)
     print(f'Стало {report["after_folder"]}', file=output)
     print(f"\nСравнено пар — {len(files)} (с различиями — {changed})", file=output)
-    for key, label in (("removed", "Только в исходной папке"),
-                       ("added", "Только в новой папке")):
-        print(f'{label} — {len(report[key])}', file=output)
+    for key, folder in (("removed", report["before_folder"]),
+                        ("added", report["after_folder"])):
+        name = Path(folder).name or folder
+        print(f'Только в папке «{name}» — {len(report[key])}', file=output)
         for name in report[key]:
             print(f"  {name}", file=output)
     if report["errors"]:
